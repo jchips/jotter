@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/select';
 import api from '@/util/api';
 import ErrAlert from '../ErrAlert';
+import parse from '@/util/parse';
 
 const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
   const [error, setError] = useState('');
@@ -44,10 +45,7 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
         let res = await api.getAllFolders(folderId ? folderId : 'null', type);
         let formatFolders = res.data
           .map((folder) => {
-            let parsedPath =
-              typeof folder.path === 'string'
-                ? JSON.parse(folder.path)
-                : folder.path;
+            let parsedPath = parse(folder.path);
             return {
               label: folder.title,
               value: folder.id,
@@ -82,7 +80,7 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
               { label: 'Home', value: 'null', path: [] },
               ...formattedFolders,
             ],
-          }
+          },
     );
   } else {
     folderOpts = createListCollection(
@@ -95,7 +93,7 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
               { label: 'Home', value: 'null', path: [] },
               ...formattedFolders,
             ],
-          }
+          },
     );
   }
 
@@ -108,17 +106,14 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
   const move = async (folderTargetId) => {
     try {
       let moveToFolder = await getFolder(folderTargetId);
-      let parsedTargetPath =
-        typeof moveToFolder.path === 'string'
-          ? JSON.parse(moveToFolder.path)
-          : moveToFolder.path;
+      let parsedTargetPath = parse(moveToFolder.path);
       switch (type) {
         case 'note':
           await api.updateNote(
             {
               folderId: folderTargetId[0] === 'null' ? null : folderTargetId,
             },
-            note.id
+            note.id,
           );
           break;
         case 'folder': {
@@ -132,18 +127,15 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
                   ]
                 : [],
             },
-            folder.id
+            folder.id,
           );
-          let updatedFolderPath =
-            typeof res.data.path === 'string'
-              ? JSON.parse(res.data.path)
-              : res.data.path;
+          let updatedFolderPath = parse(res.data.path);
           folders?.length !== 0 &&
             getChildren(
               folder.id,
               moveToFolder,
               updatedFolderPath,
-              folder.path
+              folder.path,
             );
           break;
         }
@@ -182,17 +174,14 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
     child,
     moveToFolder,
     folderPath,
-    orgFolderPath
+    orgFolderPath,
   ) => {
     let path;
-    let childPath =
-      typeof child.path === 'string' ? JSON.parse(child.path) : child.path;
-    let parsedTargetPath =
-      typeof moveToFolder.path === 'string'
-        ? JSON.parse(moveToFolder.path)
-        : moveToFolder.path;
+    let childPath = parse(child.path);
+    let parsedTargetPath = parse(moveToFolder.path);
     let index = childPath.findIndex(
-      (pathItem) => pathItem.id === folder.id && pathItem.title === folder.title
+      (pathItem) =>
+        pathItem.id === folder.id && pathItem.title === folder.title,
     );
     let updatedChildPath = childPath.slice(index + 1);
     if (orgFolderPath.length === 0 && moveToFolder) {
@@ -215,7 +204,7 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
         {
           path: path,
         },
-        child.id
+        child.id,
       );
     } catch (err) {
       console.error('Failed to update path - ', child.title, child.id, err);
@@ -234,7 +223,7 @@ const MoveModal = ({ moveOpen, setMoveOpen, type, note, folder, folders }) => {
     parentId,
     moveToFolder,
     folderPath,
-    orgFolderPath
+    orgFolderPath,
   ) => {
     try {
       let children = await api.getFolders(parentId);

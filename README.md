@@ -90,7 +90,7 @@ Note: Importing notes is limited to certain browsers. Works on Google Chrome and
 
 ## Changelog
 
-- **1.3.5** (2026-12-12, 2:55pm) - Creates a demo note for new users on signup. Added a 'copy text' button for notes.
+- **1.3.5** (2026-12-12, 2:55pm) - Creates a demo note for new users on signup. Added a 'copy text' button for notes. Added `parse()` helper function.
 - **1.3.4** (2026-05-19, 1:45am) - Improved signup and login by strengthing security.
 - **1.3.3** (2025-12-21, 11:45am) - Added a 'not saved' indicator in the editor. Fixed hide word count on refresh bug.
 - **1.3.2** (2025-12-19, 5:55pm) - New logo.
