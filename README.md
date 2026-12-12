@@ -14,7 +14,7 @@ TLDR: Jotter is a web app designed for note-taking with Markdown.
 
 ## Creator & developer: Jelani R
 
-## Version: 1.3.4
+## Version: 1.3.5
 
 ## Architecture
 
@@ -83,8 +83,14 @@ Note: Importing notes is limited to certain browsers. Works on Google Chrome and
 ![Jotter login dark](https://iili.io/f1KSqBV.jpg)
 ![Jotter settings dark](https://iili.io/f1KSuTJ.jpg)
 
+## Run code
+
+1. set up server in `.env`. (use `.env.sample`)
+2. Run `npm start` in terminal.
+
 ## Changelog
 
+- **1.3.5** (2026-12-12, 2:55pm) - Creates a demoNote.md for new users.
 - **1.3.4** (2026-05-19, 1:45am) - Improved signup and login by strengthing security.
 - **1.3.3** (2025-12-21, 11:45am) - Added a 'not saved' indicator in the editor. Fixed hide word count on refresh bug.
 - **1.3.2** (2025-12-19, 5:55pm) - New logo.

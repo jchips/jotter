@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useDispatch } from 'react-redux';
 import { LuLock, LuMail } from 'react-icons/lu';
 import { useForm, Controller } from 'react-hook-form';
 import { Button, Card, Input, Stack, Flex } from '@chakra-ui/react';
@@ -9,15 +10,19 @@ import { Field } from '@/components/ui/field';
 import { InputGroup } from '@/components/ui/input-group';
 import { PasswordInput } from '@/components/ui/password-input';
 import { useAuth } from '@/hooks/useAuth';
+import { setNotes } from '@/reducers';
 import { getToken } from '@/util/authUtil';
+import demoNote from '@/util/demoNote';
 import jotterGif from '@/assets/ic/jotter4.gif';
 import './auth.scss';
+import api from '@/util/api';
 
 const Signup = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { login, setIsLoggedIn } = useAuth();
+  const dispatch = useDispatch();
   const fieldRequired = 'This field is required';
   const {
     control,
@@ -68,8 +73,20 @@ const Signup = () => {
       if (res.data.message) {
         return setError(res.data.message);
       }
-      await login(signupInfo.email, signupInfo.password); // log user in
+      const newUserRes = await login(signupInfo.email, signupInfo.password); // log user in
+      console.log('newUserRes:', newUserRes); // test
+      const newUser = newUserRes?.data?.user;
+      console.log('newUser', newUserRes?.data?.user); // test
       if (getToken()) {
+        // add a markdown example (demo) note
+        const mdDemoNote = {
+          title: 'jotter example note',
+          content: demoNote,
+          userId: newUser.id,
+          folderId: null,
+        };
+        const newNote = await api.addNote(mdDemoNote);
+        dispatch(setNotes([newNote]));
         navigate('/');
       }
     } catch (err) {
