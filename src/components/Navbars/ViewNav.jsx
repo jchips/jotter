@@ -14,7 +14,7 @@ import {
   PopoverRoot,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { LuTextCursorInput } from 'react-icons/lu';
+import { LuTextCursorInput, LuCopy } from 'react-icons/lu';
 import useWindowDimensions from '@/hooks/useWindowDimensions';
 import OptionsBtn from './Options/OptionsBtn';
 import formatDate from '@/util/formatDate';
@@ -23,6 +23,10 @@ import './Navbar.scss';
 const ViewNav = ({ note, setIsOpen, setDeleteOpen, setMoveOpen, words }) => {
   const [openPopver, setOpenPopover] = useState(false);
   const { width } = useWindowDimensions();
+
+  const handleCopyText = async () => {
+    await navigator.clipboard.writeText(note.content);
+  };
 
   return (
     <Box className='title-bar'>
@@ -55,6 +59,17 @@ const ViewNav = ({ note, setIsOpen, setDeleteOpen, setMoveOpen, words }) => {
           flex={{ base: 1, md: 0 }}
           direction={'row'}
         >
+          {/* Copy text button */}
+          <Button
+            className='small-text details-text'
+            variant='outline'
+            aria-label='Copy text'
+            onClick={handleCopyText}
+          >
+            {width > 350 ? 'Copy text' : <LuCopy />}
+          </Button>
+
+          {/* View details button */}
           <PopoverRoot
             open={openPopver}
             onOpenChange={(e) => setOpenPopover(e.open)}
@@ -84,11 +99,15 @@ const ViewNav = ({ note, setIsOpen, setDeleteOpen, setMoveOpen, words }) => {
               </PopoverBody>
             </PopoverContent>
           </PopoverRoot>
+
+          {/* Options button */}
           <OptionsBtn
             setDeleteOpen={setDeleteOpen}
             setMoveOpen={setMoveOpen}
             type='note'
           />
+
+          {/* Rename button */}
           <Button
             className='button1'
             onClick={() => setIsOpen(true)}
