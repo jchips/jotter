@@ -12,7 +12,7 @@ TLDR: Jotter is a web app designed for note-taking with Markdown.
 
 [View the Jotter backend code here!](https://github.com/jchips/jotter-api)
 
-## Creator & developer: Jelani R
+## Creator & developer: Jrotech
 
 ## Version: 1.3.5
 
@@ -133,3 +133,8 @@ Note: Importing notes is limited to certain browsers. Works on Google Chrome and
 - [Chakra templates](https://chakra-templates.vercel.app/navigation/navbar)
 - [Table styling](https://dev.to/letsbsocial1/how-to-add-tables-to-react-markdown-21lc)
 - [Lodash](https://lodash.com/)
+
+## License
+
+This project is licensed under the GNU General Public License v3.0.
+See the [LICENSE](LICENSE) file for details.
